@@ -43,15 +43,32 @@ app.secret_key = os.environ.get(
 def get_db_connection():
     return mysql.connector.connect(
         host=os.environ.get("DB_HOST", "localhost"),
+        port=int(os.environ.get("DB_PORT", 3306)),
         user=os.environ.get("DB_USER", "root"),
         password=os.environ.get("DB_PASSWORD", "imanrasheed@12??"),
-        database=os.environ.get("DB_NAME", "career_ai")
+        database=os.environ.get("DB_NAME", "defaultdb"),
+        connection_timeout=10
     )
 
 
 # --------------------------------------------------
 # DATABASE TABLES
 # --------------------------------------------------
+
+def ensure_students_table(cursor):
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS students (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            student_name VARCHAR(100) NOT NULL,
+            education VARCHAR(50) NOT NULL,
+            interest VARCHAR(100) NOT NULL,
+            subject VARCHAR(100) NOT NULL,
+            recommended_career VARCHAR(255),
+            student_account_id INT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
 
 def ensure_history_table(cursor):
     cursor.execute("""
@@ -101,6 +118,7 @@ def ensure_student_accounts_table(cursor):
 
 
 def ensure_student_account_column(cursor):
+    ensure_students_table(cursor)
     cursor.execute(
         "SHOW COLUMNS FROM students LIKE 'student_account_id'"
     )
@@ -1195,6 +1213,7 @@ def admin_dashboard():
         connection = get_db_connection()
         cursor = connection.cursor(dictionary=True)
 
+        ensure_students_table(cursor)
         ensure_feedback_table(cursor)
         connection.commit()
 
@@ -2022,7 +2041,5 @@ def admin_logout():
 # --------------------------------------------------
 
 if __name__ == "__main__":
-    app.run(debug=True)
-
-
-
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=False)
