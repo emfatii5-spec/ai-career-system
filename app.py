@@ -20,6 +20,22 @@ def get_db_connection():
     )
 
 
+# Ensure students table exists automatically
+def ensure_students_table(cursor):
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS students (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            student_name VARCHAR(100) NOT NULL,
+            education VARCHAR(50) NOT NULL,
+            interest VARCHAR(100) NOT NULL,
+            subject VARCHAR(100) NOT NULL,
+            recommended_career VARCHAR(255),
+            student_account_id INT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+
 # Home Page
 @app.route('/')
 def home():
@@ -91,6 +107,9 @@ def submit():
         connection = get_db_connection()
         cursor = connection.cursor()
 
+        # Table khud bana dega agar Aiven mein mojood na ho
+        ensure_students_table(cursor)
+
         query = """
         INSERT INTO students
         (student_name, education, interest, subject, recommended_career)
@@ -140,6 +159,9 @@ def students():
     try:
         connection = get_db_connection()
         cursor = connection.cursor(dictionary=True)
+
+        # Table khud bana dega agar Aiven mein mojood na ho
+        ensure_students_table(cursor)
 
         cursor.execute("SELECT * FROM students")
         records = cursor.fetchall()
