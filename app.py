@@ -14,7 +14,7 @@ def get_db_connection():
         host=os.environ.get("DB_HOST", "localhost"),
         port=int(os.environ.get("DB_PORT", 3306)),
         user=os.environ.get("DB_USER", "root"),
-        password=os.environ.get("DB_PASSWORD", ""),
+        password=os.environ.get("DB_PASSWORD", "imanrasheed@12??"),
         database=os.environ.get("DB_NAME", "career_ai"),
         connection_timeout=10
     )
