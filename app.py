@@ -818,6 +818,71 @@ def students():
             cursor.close()
         if connection and connection.is_connected():
             connection.close()
+# --------------------------------------------------
+# ADMIN LOGIN, DASHBOARD & LOGOUT
+# --------------------------------------------------
+
+@app.route("/admin/login", methods=["GET", "POST"])
+def admin_login():
+    if "admin_id" in session:
+        return redirect(url_for("admin_dashboard"))
+
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        admin_user = os.environ.get("ADMIN_USERNAME", "admin")
+        admin_pass = os.environ.get("ADMIN_PASSWORD", "admin123")
+
+        if username == admin_user and password == admin_pass:
+            session["admin_id"] = 1
+            session["admin_username"] = username
+            return redirect(url_for("admin_dashboard"))
+
+        return render_template("admin_login.html", error="Invalid username or password.")
+
+    return render_template("admin_login.html")
+
+
+@app.route("/admin/dashboard")
+@login_required
+def admin_dashboard():
+    connection = None
+    cursor = None
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        ensure_students_table(cursor)
+        ensure_feedback_table(cursor)
+
+        cursor.execute("SELECT * FROM students ORDER BY id DESC")
+        records = cursor.fetchall()
+
+        cursor.execute("SELECT * FROM student_feedback ORDER BY id DESC")
+        feedbacks = cursor.fetchall()
+
+        return render_template(
+            "admin_dashboard.html",
+            records=records,
+            feedbacks=feedbacks,
+            total_students=len(records)
+        )
+
+    except mysql.connector.Error as error:
+        return f"Database Error: {error}", 500
+    finally:
+        if cursor:
+            cursor.close()
+        if connection and connection.is_connected():
+            connection.close()
+
+
+@app.route("/admin/logout")
+def admin_logout():
+    session.pop("admin_id", None)
+    session.pop("admin_username", None)
+    return redirect(url_for("admin_login"))
 
 
 if __name__ == "__main__":
