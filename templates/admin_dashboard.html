@@ -188,4 +188,249 @@ tr:hover td { background: #FAFCFE; }
 }
 .feedback-name { color: var(--navy); font-weight: bold; font-size: 14px; }
 .feedback-stars { color: #D99A17; font-size: 17px; letter-spacing: 2px; }
-.feedback
+.feedback-message { color: #536579; font-size: 13px; line-height: 1.6; margin: 0; }
+
+.no-data {
+    text-align: center; color: var(--muted); padding: 28px 14px;
+    background: #F7FAFC; border-radius: 10px; margin: 0;
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <div class="logo-icon">🎯</div>
+        <h2>Career<span>AI</span> Admin</h2>
+    </div>
+    <div class="nav-links">
+        <a href="{{ url_for('students') }}" class="nav-btn">All Students</a>
+        <a href="{{ url_for('career_history') }}" class="nav-btn">Career History</a>
+        <a href="{{ url_for('admin_feedback') }}" class="nav-btn">Feedback</a>
+        <a href="{{ url_for('export_students') }}" class="nav-btn excel">⬇ Export Excel</a>
+        <a href="{{ url_for('admin_logout') }}" class="nav-btn logout">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="welcome">
+        <span class="welcome-label">ADMIN DASHBOARD</span>
+        <h1>Welcome back, Admin</h1>
+        <p>Track student assessments, view interactive analytics, export Excel sheets, and download PDF reports.</p>
+    </div>
+
+    <div class="section-heading">
+        <h2>Overview</h2>
+        <p>Live statistics from your CareerAI database</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-top">
+                <p>Total Students</p>
+                <div class="card-icon">👥</div>
+            </div>
+            <h2>{{ total_students }}</h2>
+            <p>Assessments submitted</p>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <p>Top Recommended Career</p>
+                <div class="card-icon">🏆</div>
+            </div>
+            <h2 class="popular-value">
+                {{ career_stats[0].recommended_career if career_stats else 'N/A' }}
+            </h2>
+            <p>Most frequent result</p>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <p>Total Feedback</p>
+                <div class="card-icon">💬</div>
+            </div>
+            <h2>{{ feedback_stats.total_feedback if feedback_stats else 0 }}</h2>
+            <p>Student reviews</p>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <p>Average Rating</p>
+                <div class="card-icon">⭐</div>
+            </div>
+            <h2>{{ '%.1f'|format(feedback_stats.average_rating if feedback_stats else 0) }} / 5</h2>
+            <p>Overall satisfaction</p>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+        <div class="chart-container">
+            <div class="chart-heading">
+                <h2>Recommended Careers (Bar Chart)</h2>
+                <p>Number of students per career</p>
+            </div>
+            <div class="chart-box">
+                <canvas id="careerChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-heading">
+                <h2>Student Interests (Pie Chart)</h2>
+                <p>Distribution by interest area</p>
+            </div>
+            <div class="chart-box">
+                <canvas id="interestChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-heading">
+                <h2>Education Levels (Doughnut Chart)</h2>
+                <p>Matric, Intermediate, and BS breakdown</p>
+            </div>
+            <div class="chart-box">
+                <canvas id="educationChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-heading">
+                <h2>Feedback Ratings (Bar Chart)</h2>
+                <p>Star ratings received from students</p>
+            </div>
+            <div class="chart-box">
+                <canvas id="ratingChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h2>Recent Student Assessments</h2>
+            <a href="{{ url_for('students') }}" class="panel-link">View All Students →</a>
+        </div>
+
+        {% if recent_students %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Education</th>
+                    <th>Interest</th>
+                    <th>Subject</th>
+                    <th>Recommended Career</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in recent_students %}
+                <tr>
+                    <td>{{ s.id }}</td>
+                    <td>{{ s.student_name }}</td>
+                    <td>{{ s.education }}</td>
+                    <td>{{ s.interest }}</td>
+                    <td>{{ s.subject }}</td>
+                    <td>{{ s.recommended_career }}</td>
+                    <td class="action-links">
+                        <a href="{{ url_for('student_profile', student_id=s.id) }}" class="btn-sm btn-view">Profile</a>
+                        <a href="{{ url_for('download_student_pdf', student_id=s.id) }}" class="btn-sm btn-pdf">PDF</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="no-data">No student assessments found yet.</p>
+        {% endif %}
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h2>Latest Student Feedback</h2>
+            <a href="{{ url_for('admin_feedback') }}" class="panel-link">Manage Feedback →</a>
+        </div>
+
+        {% if latest_feedback %}
+        <div class="feedback-list">
+            {% for fb in latest_feedback %}
+            <div class="feedback-item">
+                <div class="feedback-top">
+                    <span class="feedback-name">{{ fb.student_name }}</span>
+                    <span class="feedback-stars">{% for i in range(fb.rating) %}★{% endfor %}</span>
+                </div>
+                <p class="feedback-message">{{ fb.feedback or 'No written comment provided.' }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-data">No feedback submitted yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+const educationStats = {{ education_stats | tojson }};
+const interestStats = {{ interest_stats | tojson }};
+const careerStats = {{ career_stats | tojson }};
+const ratingStats = {{ rating_stats | tojson }};
+
+const palette = ['#18B6A4', '#101D35', '#3B82F6', '#F59E0B', '#109889', '#64748B', '#E11D48'];
+
+new Chart(document.getElementById('careerChart'), {
+    type: 'bar',
+    data: {
+        labels: careerStats.map(item => item.recommended_career || 'Other'),
+        datasets: [{
+            label: 'Students',
+            data: careerStats.map(item => item.total),
+            backgroundColor: '#18B6A4',
+            borderRadius: 6
+        }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+});
+
+new Chart(document.getElementById('interestChart'), {
+    type: 'pie',
+    data: {
+        labels: interestStats.map(item => item.interest || 'Other'),
+        datasets: [{
+            data: interestStats.map(item => item.total),
+            backgroundColor: palette
+        }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+});
+
+new Chart(document.getElementById('educationChart'), {
+    type: 'doughnut',
+    data: {
+        labels: educationStats.map(item => item.education || 'Other'),
+        datasets: [{
+            data: educationStats.map(item => item.total),
+            backgroundColor: ['#101D35', '#18B6A4', '#3B82F6', '#F59E0B']
+        }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+});
+
+new Chart(document.getElementById('ratingChart'), {
+    type: 'bar',
+    data: {
+        labels: ratingStats.map(item => item.rating + ' ★'),
+        datasets: [{
+            label: 'Reviews',
+            data: ratingStats.map(item => item.total),
+            backgroundColor: '#D99A17',
+            borderRadius: 6
+        }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+});
+</script>
+
+</body>
+</html>
