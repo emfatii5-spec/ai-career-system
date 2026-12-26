@@ -202,47 +202,37 @@ nav {
     margin: 0;
 }
 
-.card .popular-value {
-    font-size: 21px;
-}
-
-.chart-container {
+.table-container {
     background: var(--white);
     padding: 25px;
     margin-top: 25px;
     border-radius: 14px;
     border: 1px solid var(--border);
     box-shadow: 0 4px 15px rgba(16, 29, 53, 0.04);
+    overflow-x: auto;
 }
 
-.chart-heading {
-    margin-bottom: 22px;
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
 }
 
-.chart-heading h2 {
+th, td {
+    text-align: left;
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+th {
+    background: #F7FAFC;
     color: var(--navy);
-    font-size: 19px;
-    margin: 0 0 7px;
+    font-weight: bold;
 }
 
-.chart-heading p {
-    color: var(--muted);
-    font-size: 13px;
-    margin: 0;
-}
-
-.chart-box {
-    position: relative;
-    max-width: 750px;
-    height: 350px;
-    margin: auto;
-}
-
-.pie-box {
-    position: relative;
-    max-width: 470px;
-    height: 350px;
-    margin: auto;
+tr:hover td {
+    background: #FAFCFE;
 }
 
 .no-data {
@@ -314,5 +304,111 @@ nav {
     font-size: 14px;
     line-height: 1.7;
     margin: 0;
-    overflow-wrap:anywhere;
+    overflow-wrap: anywhere;
 }
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <div class="logo-icon">🎯</div>
+        <h2>Career<span>AI</span> Admin</h2>
+    </div>
+    <a href="{{ url_for('admin_logout') }}" class="logout">Logout</a>
+</nav>
+
+<div class="container">
+    <div class="welcome">
+        <span class="welcome-label">ADMIN PANEL</span>
+        <h1>Welcome back, Admin</h1>
+        <p>Monitor student assessments, recommended careers, and feedback in one place.</p>
+    </div>
+
+    <div class="section-heading">
+        <h2>Overview</h2>
+        <p>Summary of your CareerAI database records</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-top">
+                <p>Total Assessments</p>
+                <div class="card-icon">👥</div>
+            </div>
+            <h2>{{ total_students }}</h2>
+            <p>Submitted records</p>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <p>Student Feedback</p>
+                <div class="card-icon">⭐</div>
+            </div>
+            <h2>{{ feedbacks | length }}</h2>
+            <p>Reviews received</p>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <div class="chart-heading">
+            <h2>Student Assessments</h2>
+            <p>Latest records saved in the database</p>
+        </div>
+
+        {% if records %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Education</th>
+                    <th>Interest</th>
+                    <th>Subject</th>
+                    <th>Recommended Career</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.id }}</td>
+                    <td>{{ record.student_name }}</td>
+                    <td>{{ record.education }}</td>
+                    <td>{{ record.interest }}</td>
+                    <td>{{ record.subject }}</td>
+                    <td>{{ record.recommended_career }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="no-data">No student assessments found yet.</p>
+        {% endif %}
+    </div>
+
+    <div class="feedback-container">
+        <h2>Student Feedback</h2>
+        <p class="feedback-subtitle">Ratings and comments submitted by students</p>
+
+        {% if feedbacks %}
+        <div class="feedback-list">
+            {% for fb in feedbacks %}
+            <div class="feedback-item">
+                <div class="feedback-top">
+                    <span class="feedback-name">{{ fb.student_name }}</span>
+                    <span class="feedback-stars">
+                        {% for i in range(fb.rating) %}★{% endfor %}
+                    </span>
+                </div>
+                <p class="feedback-message">{{ fb.feedback or 'No written comment provided.' }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-data">No feedback submitted yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
