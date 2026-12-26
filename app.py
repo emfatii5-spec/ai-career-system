@@ -149,6 +149,9 @@ def submit():
         if connection and connection.is_connected():
             connection.close()
 
+@app.route('/submit_feedback', methods=['POST'])
+def submit_feedback():
+    return "Thank you for your feedback! <a href='/'>Go Back Home</a>"
 
 # Student Records Page
 @app.route('/students')
