@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ career }} | CareerAI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #08172D;
+            --navy2: #102743;
+            --teal: #08C6C0;
+            --mint: #70F4E8;
+            --light: #F3F7FC;
+            --white: #FFFFFF;
+            --text: #26364A;
+            --muted: #6D7D91;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            background: var(--navy);
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--teal);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 23px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #DCE8F5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: var(--teal);
+        }
+
+        /* Hero */
+
+        .hero {
+            background: linear-gradient(120deg, var(--navy), var(--navy2));
+            color: white;
+            text-align: center;
+            padding: 55px 20px 85px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            color: var(--mint);
+            background: rgba(8,198,192,0.12);
+            border: 1px solid rgba(112,244,232,0.4);
+            padding: 8px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 17px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            color: var(--teal);
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .hero p {
+            color: #C7D6E8;
+            line-height: 1.7;
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 1050px;
+            width: 92%;
+            margin: -45px auto 45px;
+            position: relative;
+        }
+
+        .intro-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 6px 22px rgba(8,23,45,0.07);
+            border: 1px solid #E3EAF2;
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .intro-card h2 {
+            color: var(--navy);
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .intro-card p {
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* Information Sections */
+
+        .section {
+            background: white;
+            margin-top: 20px;
+            padding: 25px;
+            border-radius: 13px;
+            border: 1px solid #E3EAF2;
+            border-left: 4px solid var(--teal);
+            box-shadow: 0 4px 15px rgba(8,23,45,0.05);
+        }
+
+        .section h2 {
+            color: var(--navy);
+            font-size: 20px;
+            margin-bottom: 17px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2 span {
+            color: #079B96;
+        }
+
+        .section p {
+            color: #536579;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* Skills and Opportunities */
+
+        .section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .section li {
+            background: #F3F8FC;
+            padding: 13px 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            color: #40536A;
+            font-size: 14px;
+            border: 1px solid #E7EEF5;
+            line-height: 1.5;
+        }
+
+        .section li::before {
+            content: "✓";
+            color: #079B96;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Company Cards */
+
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .company-card {
+            background: #F7FAFD;
+            border: 1px solid #E2EAF2;
+            border-radius: 12px;
+            padding: 20px;
+            transition: 0.25s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .company-card:hover {
+            border-color: var(--teal);
+            box-shadow: 0 6px 18px rgba(8,23,45,0.08);
+            transform: translateY(-3px);
+        }
+
+        .company-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .company-card h3 {
+            color: var(--navy);
+            font-size: 17px;
+            line-height: 1.4;
+        }
+
+        .country {
+            display: inline-block;
+            background: #DDF8F5;
+            color: #087F7A;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .company-card p {
+            color: #5E6F82;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 13px;
+        }
+
+        .company-label {
+            color: var(--navy);
+            font-weight: bold;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .company-actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 10px;
+        }
+
+        .company-actions a {
+            flex: 1;
+            min-width: 110px;
+            text-align: center;
+            text-decoration: none;
+            padding: 10px 11px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .website-btn {
+            background: var(--navy);
+            color: white;
+        }
+
+        .website-btn:hover {
+            background: #153B59;
+        }
+
+        .career-btn {
+            background: var(--teal);
+            color: var(--navy);
+        }
+
+        .career-btn:hover {
+            background: #06AAA5;
+        }
+
+        .company-note {
+            margin-top: 17px;
+            padding: 13px 15px;
+            background: #FFF8E8;
+            border: 1px solid #F2E2B9;
+            border-radius: 8px;
+            color: #76602E;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .empty-companies {
+            background: #F3F8FC;
+            padding: 20px;
+            border-radius: 9px;
+            color: var(--muted);
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        /* Buttons */
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 28px;
+        }
+
+        .buttons a {
+            display: inline-block;
+            background: var(--teal);
+            color: var(--navy);
+            padding: 13px 19px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .buttons a:hover {
+            background: #06AAA5;
+            transform: translateY(-2px);
+        }
+
+        .buttons a.secondary {
+            background: var(--navy);
+            color: white;
+        }
+
+        .buttons a.secondary:hover {
+            background: #153B59;
+        }
+
+        /* Footer */
+
+        .footer {
+            background: var(--navy);
+            color: #B9C9DB;
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
+        }
+
+        .footer span {
+            color: var(--teal);
+            font-weight: bold;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 700px) {
+            .company-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .section {
+                padding: 19px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .buttons a {
+                width: 100%;
+            }
+
+            .company-top {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Career<span>AI</span></a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/careers">Explore Careers</a>
+        <a href="/assessment">Assessment</a>
+        <a href="/admin/login">Admin</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <span class="hero-tag">EXPLORE YOUR FUTURE</span>
+
+    <h1>{{ career }}</h1>
+
+    <p>
+        Discover the skills, knowledge, job opportunities
+        and companies related to this career.
+    </p>
+
+</section>
+
+<div class="container">
+
+    <div class="intro-card">
+        <h2>Career Overview</h2>
+
+        <p>
+            Learn more about this career, explore professional
+            opportunities and discover organizations working in this field.
+        </p>
+    </div>
+
+    <!-- Career Description -->
+
+    <div class="section">
+
+        <h2><span>01.</span> Career Description</h2>
+
+        <p>{{ details.description }}</p>
+
+    </div>
+
+    <!-- Required Skills -->
+
+    <div class="section">
+
+        <h2><span>02.</span> Required Skills</h2>
+
+        <ul>
+            {% for skill in details.skills %}
+                <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    <!-- Job Opportunities -->
+
+    <div class="section">
+
+        <h2><span>03.</span> Job Opportunities</h2>
+
+        <ul>
+            {% for opportunity in details.opportunities %}
+                <li>{{ opportunity }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    <!-- Companies -->
+
+    <div class="section">
+
+        <h2><span>04.</span> Pakistani & International Companies</h2>
+
+        <p style="margin-bottom: 18px;">
+            Explore organizations related to
+            <strong>{{ career }}</strong>.
+            Visit their official websites to learn about their work
+            and recruitment opportunities.
+        </p>
+
+        {% if details.companies %}
+
+            <div class="company-grid">
+
+                {% for company in details.companies %}
+
+                    <div class="company-card">
+
+                        <div class="company-top">
+
+                            <h3>{{ company.name }}</h3>
+
+                            <span class="country">
+                                {{ company.country }}
+                            </span>
+
+                        </div>
+
+                        <div class="company-label">
+                            Related Job Roles
+                        </div>
+
+                        <p>{{ company.roles }}</p>
+
+                        <div class="company-actions">
+
+                            <a
+                                href="{{ company.website }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="website-btn"
+                            >
+                                Website / Contact ↗
+                            </a>
+
+                            <a
+                                href="{{ company.careers }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="career-btn"
+                            >
+                                Careers / Apply ↗
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="company-note">
+                <strong>Important:</strong>
+                These are example organizations related to this career,
+                not a guarantee of current vacancies. Job availability,
+                eligibility and contact details can change. Check the
+                company's official website before applying. The website
+                link can be used to find its official contact information.
+            </div>
+
+        {% else %}
+
+            <div class="empty-companies">
+                Company information is not available for this career yet.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Navigation -->
+
+    <div class="buttons">
+
+        <a href="{{ url_for('careers') }}" class="secondary">
+            ← Back to Careers
+        </a>
+
+        <a href="{{ url_for('assessment') }}">
+            Take Assessment →
+        </a>
+
+        <a href="{{ url_for('home') }}" class="secondary">
+            Home
+        </a>
+
+    </div>
+
+</div>
+
+<footer class="footer">
+    <p>© 2026 <span>CareerAI</span> | Discover Your Future Career</p>
+</footer>
+
+</body>
+</html>
+

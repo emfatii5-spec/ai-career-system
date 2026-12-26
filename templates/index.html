@@ -1,0 +1,547 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerAI | Discover Your Future</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #08172D;
+    --navy2: #102743;
+    --teal: #08C6C0;
+    --mint: #70F4E8;
+    --white: #FFFFFF;
+    --surface: #F3F7FC;
+    --text: #17263D;
+    --muted: #718096;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+    font-family:'DM Sans',sans-serif;
+    background:var(--surface);
+    color:var(--text);
+    overflow-x:hidden;
+}
+a { text-decoration:none; }
+
+header {
+    background:#07162B;
+    padding:17px 7%;
+    border-bottom:1px solid rgba(112,244,232,.16);
+}
+.navbar {
+    max-width:1250px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+.logo {
+    font-family:'Manrope',sans-serif;
+    color:white;
+    font-size:27px;
+    font-weight:800;
+}
+.logo span { color:var(--teal); }
+.nav-links {
+    display:flex;
+    align-items:center;
+    gap:22px;
+    list-style:none;
+    flex-wrap:wrap;
+}
+.nav-links a {
+    color:#D4E0EF;
+    font-size:14px;
+    font-weight:600;
+    transition:.3s;
+}
+.nav-links a:hover { color:var(--mint); }
+.nav-button {
+    background:var(--teal);
+    color:#061A2D;
+    padding:12px 21px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:800;
+    white-space:nowrap;
+}
+
+.hero {
+    background:
+      radial-gradient(circle at 75% 40%,rgba(0,174,219,.17),transparent 35%),
+      linear-gradient(115deg,#07162B,#0C2541 65%,#082C43);
+    padding:75px 7%;
+}
+.hero-container {
+    max-width:1250px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:.9fr 1.1fr;
+    align-items:center;
+    gap:45px;
+}
+.hero-tag {
+    display:inline-block;
+    color:var(--mint);
+    background:rgba(8,198,192,.10);
+    border:1px solid rgba(112,244,232,.35);
+    padding:9px 15px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1px;
+    margin-bottom:23px;
+}
+.hero h1 {
+    font-family:'Manrope',sans-serif;
+    color:white;
+    font-size:clamp(40px,5vw,62px);
+    font-weight:800;
+    line-height:1.12;
+    letter-spacing:-2px;
+    margin-bottom:23px;
+}
+.hero h1 span {
+    color:var(--teal);
+    display:block;
+}
+.hero p {
+    max-width:470px;
+    color:#C0D0E0;
+    font-size:15px;
+    line-height:1.9;
+    margin-bottom:30px;
+}
+.hero-buttons { display:flex; flex-wrap:wrap; gap:14px; }
+.primary-btn,.secondary-btn {
+    display:inline-block;
+    padding:14px 23px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:800;
+    transition:.3s;
+}
+.primary-btn {
+    background:var(--teal);
+    color:#061A2D;
+}
+.primary-btn:hover {
+    background:var(--mint);
+    transform:translateY(-3px);
+    box-shadow:0 5px 22px rgba(8,198,192,.22);
+}
+.secondary-btn {
+    border:1px solid rgba(255,255,255,.45);
+    color:white;
+}
+.secondary-btn:hover {
+    border-color:var(--teal);
+    color:var(--mint);
+}
+.hero-image { position:relative; }
+.hero-image img {
+    width:100%;
+    display:block;
+    border-radius:20px;
+    object-fit:cover;
+    box-shadow:0 15px 55px rgba(0,0,0,.35);
+    border:1px solid rgba(112,244,232,.28);
+}
+
+.about {
+    padding:80px 7%;
+    background:white;
+}
+.about-container {
+    max-width:1150px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:55px;
+    align-items:center;
+}
+.section-label {
+    color:#079C9A;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:13px;
+}
+.section-title {
+    font-family:'Manrope',sans-serif;
+    color:var(--navy);
+    font-size:clamp(28px,4vw,38px);
+    line-height:1.25;
+    margin-bottom:17px;
+}
+.section-title span { color:#079C9A; }
+.about-text {
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.9;
+    margin-bottom:22px;
+}
+.about-features {
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+.about-feature {
+    color:var(--navy);
+    font-size:13px;
+    font-weight:700;
+}
+.about-feature span {
+    color:#079C9A;
+    font-size:20px;
+    margin-right:6px;
+}
+.about-visual img {
+    width:100%;
+    display:block;
+    border-radius:18px;
+    border:4px solid #E4F7F5;
+    box-shadow:0 15px 35px rgba(8,23,45,.10);
+}
+.learn-btn {
+    display:inline-block;
+    margin-top:24px;
+    background:var(--teal);
+    color:#061A2D;
+    padding:12px 22px;
+    border-radius:30px;
+    font-weight:800;
+    font-size:13px;
+}
+
+.careers {
+    padding:80px 7%;
+    background:radial-gradient(circle at 10% 20%,rgba(8,198,192,.08),transparent 25%),#08172D;
+    text-align:center;
+}
+.careers .section-title { color:white; }
+.section-description {
+    color:#AFC2D6;
+    max-width:650px;
+    margin:auto;
+    font-size:14px;
+    line-height:1.8;
+}
+.career-container {
+    max-width:1150px;
+    margin:40px auto 30px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:19px;
+}
+.career-card {
+    background:#102640;
+    border:1px solid rgba(112,244,232,.25);
+    border-radius:15px;
+    overflow:hidden;
+    text-align:left;
+    transition:.3s;
+}
+.career-card:hover {
+    transform:translateY(-6px);
+    border-color:var(--teal);
+    box-shadow:0 10px 30px rgba(8,198,192,.12);
+}
+.career-card img {
+    width:100%;
+    height:135px;
+    display:block;
+    object-fit:cover;
+}
+.career-card-content { padding:17px; }
+.career-card h3 {
+    color:white;
+    font-family:'Manrope',sans-serif;
+    font-size:15px;
+    margin-bottom:8px;
+}
+.career-card p {
+    color:#B7C9DC;
+    font-size:12px;
+    line-height:1.7;
+}
+.view-careers {
+    display:inline-block;
+    background:var(--teal);
+    color:#061A2D;
+    padding:13px 25px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:800;
+}
+
+.final-cta {
+    padding:65px 7%;
+    background:white;
+}
+.cta-box {
+    max-width:1150px;
+    margin:auto;
+    padding:43px 30px;
+    border-radius:18px;
+    background:radial-gradient(circle at 90% 20%,rgba(8,198,192,.22),transparent 30%),linear-gradient(110deg,#0A1B33,#123957);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+}
+.cta-box h2 {
+    color:white;
+    font-family:'Manrope',sans-serif;
+    font-size:clamp(22px,3vw,30px);
+    margin-bottom:10px;
+}
+.cta-box p {
+    color:#C1D0E0;
+    font-size:13px;
+    line-height:1.8;
+}
+
+footer {
+    background:#061326;
+    padding:23px 7%;
+    color:#AFC0D3;
+    text-align:center;
+    font-size:13px;
+}
+footer span { color:var(--mint); font-weight:800; }
+
+@media(max-width:950px) {
+    .hero-container { grid-template-columns:1fr 1fr; gap:25px; }
+    .career-container { grid-template-columns:repeat(2,1fr); }
+    .nav-links { gap:15px; }
+}
+@media(max-width:700px) {
+    header { padding:17px 5%; }
+    .navbar { flex-wrap:wrap; }
+    .nav-links {
+        order:3;
+        width:100%;
+        justify-content:center;
+        flex-wrap:wrap;
+        gap:14px 20px;
+    }
+    .hero { padding:55px 6%; }
+    .hero-container,.about-container { grid-template-columns:1fr; }
+    .hero-content { text-align:center; }
+    .hero p { margin-left:auto; margin-right:auto; }
+    .hero-buttons { justify-content:center; }
+    .hero-image { margin-top:10px; }
+    .about,.careers { padding:65px 6%; }
+    .cta-box { flex-direction:column; text-align:center; }
+    .final-cta { padding:50px 6%; }
+}
+@media(max-width:430px) {
+    .career-container { grid-template-columns:1fr; }
+    .hero h1 { font-size:39px; }
+    .hero-buttons { flex-direction:column; }
+    .hero-buttons a { width:100%; text-align:center; }
+    .nav-links a { font-size:12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="/" class="logo">Career<span>AI.</span></a>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="/careers">Careers</a></li>
+            <li><a href="#contact">Contact</a></li>
+
+            {% if session.get('student_account_id') %}
+                <li><a href="/student/dashboard">My Dashboard</a></li>
+                <li><a href="/student/logout">Logout</a></li>
+            {% else %}
+                <li><a href="/student/login">Student Login</a></li>
+                <li><a href="/student/register">Register</a></li>
+            {% endif %}
+
+            <li><a href="/admin/login">Admin</a></li>
+        </ul>
+
+        {% if session.get('student_account_id') %}
+            <a href="/student/dashboard" class="nav-button">My Dashboard →</a>
+        {% else %}
+            <a href="/assessment" class="nav-button">Get Started →</a>
+        {% endif %}
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-container">
+
+        <div class="hero-content">
+            <div class="hero-tag">✦ YOUR FUTURE STARTS HERE</div>
+
+            <h1>
+                Discover Your
+                <span>Perfect Career</span>
+                With CareerAI
+            </h1>
+
+            <p>
+                Your interests can lead to amazing possibilities.
+                Explore your strengths, discover career paths
+                and take the first step towards your future.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/assessment" class="primary-btn">
+                    Start Your Assessment →
+                </a>
+
+                <a href="/careers" class="secondary-btn">
+                    Explore Careers
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="{{ url_for('static', filename='images/hero-ai.png') }}"
+                alt="AI robot guiding a student"
+            >
+        </div>
+
+    </div>
+</section>
+
+<section id="about" class="about">
+    <div class="about-container">
+
+        <div>
+            <div class="section-label">ABOUT CAREERAI</div>
+
+            <h2 class="section-title">
+                Make Your Career Decision
+                With <span>Confidence</span>
+            </h2>
+
+            <p class="about-text">
+                CareerAI is an AI-based career recommendation
+                system designed to help students explore career
+                opportunities based on their interests and
+                favourite subjects.
+            </p>
+
+            <div class="about-features">
+                <div class="about-feature"><span>◎</span>Discover Interests</div>
+                <div class="about-feature"><span>✦</span>Explore Careers</div>
+                <div class="about-feature"><span>↗</span>Plan Your Future</div>
+            </div>
+
+            <a href="/assessment" class="learn-btn">
+                Start Exploring →
+            </a>
+        </div>
+
+        <div class="about-visual">
+            <img
+                src="{{ url_for('static', filename='images/future-journey.png') }}"
+                alt="Future career journey illustration"
+            >
+        </div>
+
+    </div>
+</section>
+
+<section id="careers" class="careers">
+
+    <div class="section-label">EXPLORE POSSIBILITIES</div>
+
+    <h2 class="section-title">Discover Different Career Fields</h2>
+
+    <p class="section-description">
+        Explore exciting career areas and find out where
+        your interests and abilities could take you.
+    </p>
+
+    <div class="career-container">
+
+        <div class="career-card">
+            <img src="{{ url_for('static', filename='images/software-development.png') }}"
+                 alt="Software development">
+            <div class="career-card-content">
+                <h3>Software Development</h3>
+                <p>Build applications and solve technical problems.</p>
+            </div>
+        </div>
+
+        <div class="career-card">
+            <img src="{{ url_for('static', filename='images/data-science.png') }}"
+                 alt="Data science">
+            <div class="career-card-content">
+                <h3>Data Science</h3>
+                <p>Analyze data and discover useful insights.</p>
+            </div>
+        </div>
+
+        <div class="career-card">
+            <img src="{{ url_for('static', filename='images/cybersecurity.png') }}"
+                 alt="Cybersecurity">
+            <div class="career-card-content">
+                <h3>Cybersecurity</h3>
+                <p>Learn about digital security and protection.</p>
+            </div>
+        </div>
+
+        <div class="career-card">
+            <img src="{{ url_for('static', filename='images/graphic-design.png') }}"
+                 alt="Graphic designing">
+            <div class="career-card-content">
+                <h3>Graphic Designing</h3>
+                <p>Explore creativity and visual communication.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <a href="/careers" class="view-careers">View All Careers →</a>
+
+</section>
+
+<section class="final-cta">
+    <div class="cta-box">
+
+        <div>
+            <h2>Your Future Deserves a Clear Direction.</h2>
+            <p>
+                Take the first step towards discovering career
+                opportunities that match your interests.
+            </p>
+        </div>
+
+        <a href="/assessment" class="primary-btn">
+            Start Your Career Assessment →
+        </a>
+
+    </div>
+</section>
+
+<footer id="contact">
+    <p>© 2026 <span>CareerAI.</span> All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
+
+
+

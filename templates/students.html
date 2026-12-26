@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Records - CareerAI</title>
+
+    <style>
+        :root {
+            --navy: #101D35;
+            --navy-light: #1C3855;
+            --teal: #18B6A4;
+            --teal-dark: #109889;
+            --bg: #F3F7FA;
+            --white: #FFFFFF;
+            --text: #26364B;
+            --muted: #718096;
+            --border: #E3EAF0;
+            --danger: #D9534F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        nav {
+            background: var(--navy);
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--teal);
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            font-size: 21px;
+        }
+
+        .logo h2 { font-size: 22px; }
+        .logo span { color: var(--teal); }
+
+        .nav-link {
+            text-decoration: none;
+            color: white;
+            background: rgba(255,255,255,0.10);
+            padding: 10px 16px;
+            border-radius: 7px;
+        }
+
+        .nav-link:hover { background: var(--teal-dark); }
+
+        .container {
+            max-width: 1300px;
+            margin: 35px auto;
+            padding: 0 22px 40px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, var(--navy), var(--navy-light));
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(24,182,164,0.17);
+            color: #6DE0D1;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 13px;
+        }
+
+        .hero h1 { font-size: 28px; margin-bottom: 10px; }
+        .hero p { color: #CBD7E5; line-height: 1.6; }
+
+        .records-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(16,29,53,0.04);
+        }
+
+        .records-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .records-heading h2 {
+            color: var(--navy);
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .records-heading p { color: var(--muted); font-size: 13px; }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--teal);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover { background: var(--teal-dark); }
+
+        .filter-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 13px;
+            margin-bottom: 22px;
+        }
+
+        .filter-container input,
+        .filter-container select {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text);
+            background: #FAFCFE;
+        }
+
+        .filter-container input:focus,
+        .filter-container select:focus {
+            outline: none;
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(24,182,164,0.12);
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1100px;
+        }
+
+        th {
+            background: var(--navy);
+            color: white;
+            padding: 16px 13px;
+            text-align: left;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 13px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        tbody tr:nth-child(even) { background: #F7FAFC; }
+        tbody tr:hover { background: #EAF8F6; }
+        tbody tr:last-child td { border-bottom: none; }
+
+        .id-badge {
+            display: inline-block;
+            background: #E5F7F5;
+            color: var(--teal-dark);
+            padding: 5px 9px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .career-badge {
+            display: inline-block;
+            background: #EAF0F7;
+            color: var(--navy);
+            padding: 6px 9px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .view-btn {
+            display: inline-block;
+            background: #E5F7F5;
+            color: #087F73;
+            padding: 8px 11px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .view-btn:hover { background: #C9F0EA; }
+
+        .delete-btn {
+            background: #FCEAEA;
+            color: #C43F3F;
+            padding: 8px 11px;
+            border: 1px solid #F4CCCC;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .delete-btn:hover { background: var(--danger); color: white; }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: var(--muted);
+        }
+
+        .bottom-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .back-btn, .home-btn {
+            display: inline-block;
+            padding: 12px 19px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .back-btn { background: var(--navy); color: white; }
+        .back-btn:hover { background: var(--navy-light); }
+
+        .home-btn {
+            background: white;
+            color: var(--navy);
+            border: 1px solid var(--border);
+        }
+
+        .home-btn:hover { border-color: var(--teal); color: var(--teal-dark); }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: var(--muted);
+            font-size: 13px;
+            background: white;
+            border-top: 1px solid var(--border);
+        }
+
+        footer span { color: var(--teal-dark); font-weight: bold; }
+
+        @media (max-width: 650px) {
+            .container { margin: 20px auto; padding: 0 13px 30px; }
+            .hero { padding: 23px 19px; }
+            .hero h1 { font-size: 23px; }
+            .records-card { padding: 16px; }
+            .filter-container { grid-template-columns: 1fr; }
+            .download-btn { width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <div class="logo-icon">✦</div>
+        <h2>Career<span>AI</span></h2>
+    </div>
+
+    <a href="{{ url_for('admin_dashboard') }}" class="nav-link">
+        Admin Dashboard ↗
+    </a>
+</nav>
+
+<div class="container">
+
+    <section class="hero">
+        <div class="hero-label">ADMIN MANAGEMENT</div>
+        <h1>Student Records</h1>
+        <p>View, search and manage all registered students and their recommended career paths.</p>
+    </section>
+
+    <div class="records-card">
+
+        {% if records %}
+
+        <div class="records-heading">
+            <div>
+                <h2>All Student Records</h2>
+                <p>Search and manage student information</p>
+            </div>
+
+            <a href="{{ url_for('export_students') }}" class="download-btn">
+                ↓ Download Excel Records
+            </a>
+        </div>
+
+        <div class="filter-container">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by student name or ID..."
+                aria-label="Search students"
+            >
+
+            <select id="careerFilter" aria-label="Filter by career">
+                <option value="">All Careers</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table id="studentsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student Name</th>
+                        <th>Education</th>
+                        <th>Interest</th>
+                        <th>Favorite Subject</th>
+                        <th>Recommended Career</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in records %}
+                    <tr>
+                        <td>
+                            <span class="id-badge">{{ student.id }}</span>
+                        </td>
+
+                        <td>{{ student.student_name }}</td>
+                        <td>{{ student.education }}</td>
+                        <td>{{ student.interest }}</td>
+                        <td>{{ student.subject }}</td>
+
+                        <td>
+                            <span class="career-badge">
+                                {{ student.recommended_career }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <a
+                                    href="{{ url_for('student_profile', student_id=student.id) }}"
+                                    class="view-btn"
+                                >
+                                    View Profile
+                                </a>
+
+                                <form
+                                    action="{{ url_for('delete_student', student_id=student.id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Are you sure you want to delete this student record?');"
+                                >
+                                    <button type="submit" class="delete-btn">
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                    <tr id="noResults" style="display:none;">
+                        <td colspan="7" class="empty">
+                            No matching student records found.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+            <h3 style="color:#101D35; margin-bottom:10px;">
+                No Student Records Yet
+            </h3>
+            <p>Student records will appear here after students complete their career assessments.</p>
+        </div>
+
+        {% endif %}
+
+        <div class="bottom-actions">
+            <a href="{{ url_for('admin_dashboard') }}" class="back-btn">
+                ← Back to Dashboard
+            </a>
+
+            <a href="/" class="home-btn">
+                Visit Homepage
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 <span>CareerAI</span> | Student Management
+</footer>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const careerFilter = document.getElementById("careerFilter");
+    const table = document.getElementById("studentsTable");
+
+    if (table && searchInput && careerFilter) {
+        const rows = table.querySelectorAll("tbody tr:not(#noResults)");
+        const noResults = document.getElementById("noResults");
+        const careers = new Set();
+
+        rows.forEach(row => {
+            const career = row.cells[5].textContent.trim();
+            if (career) careers.add(career);
+        });
+
+        [...careers].sort().forEach(career => {
+            const option = document.createElement("option");
+            option.value = career.toLowerCase();
+            option.textContent = career;
+            careerFilter.appendChild(option);
+        });
+
+        function filterStudents() {
+            const searchValue = searchInput.value.toLowerCase().trim();
+            const selectedCareer = careerFilter.value;
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const studentName = row.cells[1].textContent.toLowerCase();
+                const studentID = row.cells[0].textContent.toLowerCase();
+                const career = row.cells[5].textContent.toLowerCase().trim();
+
+                const matchesSearch =
+                    studentName.includes(searchValue) ||
+                    studentID.includes(searchValue);
+
+                const matchesCareer =
+                    selectedCareer === "" || career === selectedCareer;
+
+                if (matchesSearch && matchesCareer) {
+                    row.style.display = "";
+                    visibleCount++;
+                } else {
+                    row.style.display = "none";
+                }
+            });
+
+            noResults.style.display = visibleCount === 0 ? "" : "none";
+        }
+
+        searchInput.addEventListener("input", filterStudents);
+        careerFilter.addEventListener("change", filterStudents);
+    }
+</script>
+
+</body>
+</html>
+

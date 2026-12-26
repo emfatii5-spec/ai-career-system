@@ -1,0 +1,1050 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Careers | CareerAI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #08172D;
+            --navy2: #102743;
+            --teal: #08C6C0;
+            --mint: #70F4E8;
+            --light: #F3F7FC;
+            --white: #FFFFFF;
+            --text: #26364A;
+            --muted: #6D7D91;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--light);
+            color: var(--text);
+        }
+
+        /* Navigation */
+
+        .navbar {
+            background: var(--navy);
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--teal);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #DCE8F5;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--teal);
+        }
+
+        /* Hero */
+
+        .hero {
+            background: linear-gradient(120deg, var(--navy), var(--navy2));
+            padding: 65px 7%;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            color: var(--mint);
+            border: 1px solid rgba(112,244,232,0.4);
+            background: rgba(8,198,192,0.12);
+            padding: 8px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: var(--teal);
+        }
+
+        .hero p {
+            color: #C7D6E8;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 1150px;
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        .section-heading {
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* Filters */
+
+        .filter-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 22px rgba(8,23,45,0.07);
+            border: 1px solid #E4ECF4;
+        }
+
+        .filter-box label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            color: var(--navy);
+            margin-bottom: 9px;
+        }
+
+        .filter-box input[type="text"],
+        .filter-box select {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 17px;
+            border: 1px solid #D8E2ED;
+            border-radius: 8px;
+            background: #FBFCFE;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .filter-box input:focus,
+        .filter-box select:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(8,198,192,0.12);
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .favorite-filter {
+            display: flex !important;
+            align-items: center;
+            gap: 9px;
+            margin-top: 3px;
+        }
+
+        .favorite-filter input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--teal);
+            cursor: pointer;
+        }
+
+        .favorite-count {
+            color: #078E89;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 17px;
+        }
+
+        /* Buttons */
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: var(--teal);
+            color: var(--navy);
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #06AAA5;
+            transform: translateY(-2px);
+        }
+
+        .btn-dark {
+            background: var(--navy);
+            color: white;
+        }
+
+        .btn-dark:hover {
+            background: var(--navy2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--teal);
+            color: #087F7B;
+        }
+
+        .btn-outline:hover {
+            background: var(--teal);
+            color: var(--navy);
+        }
+
+        .favorite-btn.saved {
+            background: #DDF8F5;
+            color: #087F7B;
+        }
+
+        /* Comparison Section */
+
+        .compare-section {
+            background: linear-gradient(120deg, var(--navy), var(--navy2));
+            padding: 27px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .compare-section h2 {
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .compare-section p {
+            color: #C7D6E8;
+            line-height: 1.6;
+            margin-bottom: 13px;
+        }
+
+        #selectedCount {
+            color: var(--mint);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* Results */
+
+        .result-count {
+            color: #087F7B;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        /* Career Cards */
+
+        #careerList {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .career-card {
+            background: white;
+            border: 1px solid #E2EAF2;
+            border-radius: 15px;
+            padding: 23px;
+            box-shadow: 0 5px 18px rgba(8,23,45,0.06);
+            transition: 0.3s;
+            border-top: 4px solid var(--teal);
+        }
+
+        .career-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(8,23,45,0.11);
+        }
+
+        .career-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: #DDF8F5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 23px;
+            margin-bottom: 16px;
+        }
+
+        .career-card h2 {
+            color: var(--navy);
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .career-card p {
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 17px;
+        }
+
+        .career-card h3 {
+            color: #087F7B;
+            font-size: 15px;
+            margin: 16px 0 9px;
+        }
+
+        .career-card ul {
+            padding-left: 21px;
+        }
+
+        .career-card li {
+            color: #526276;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 5px 0;
+        }
+
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 17px;
+        }
+
+        .card-actions .btn {
+            margin: 0;
+        }
+
+        .compare-select {
+            display: flex !important;
+            align-items: center;
+            gap: 9px;
+            margin-top: 18px;
+            color: var(--navy);
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .compare-select input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--teal);
+            cursor: pointer;
+        }
+
+        /* No Results */
+
+        .no-results {
+            display: none;
+            text-align: center;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+
+        .no-results h3 {
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .no-results p {
+            color: var(--muted);
+        }
+
+        /* Comparison Result */
+
+        #comparisonResult {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 5px 22px rgba(8,23,45,0.07);
+            overflow-x: auto;
+        }
+
+        #comparisonResult h2 {
+            color: var(--navy);
+            margin-bottom: 18px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #E0E8F0;
+            padding: 13px;
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        .comparison-table th {
+            background: var(--navy);
+            color: white;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #F0FAFA;
+        }
+
+        /* Footer */
+
+        .footer {
+            background: var(--navy);
+            padding: 25px 7%;
+            text-align: center;
+            color: #B9C9DB;
+            margin-top: 60px;
+            line-height: 1.7;
+        }
+
+        .footer span {
+            color: var(--teal);
+            font-weight: bold;
+        }
+
+        @media (max-width: 750px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 31px;
+            }
+
+            #careerList {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .filter-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .hero {
+                padding: 48px 5%;
+            }
+
+            .career-card {
+                padding: 18px;
+            }
+
+            .card-actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Career<span>AI</span></a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/careers">Explore Careers</a>
+        <a href="/assessment">Assessment</a>
+        <a href="/admin/login">Admin</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <span class="hero-tag">YOUR FUTURE STARTS HERE</span>
+    <h1>Explore Your <span>Career Path</span></h1>
+    <p>
+        Discover different career opportunities, explore required skills
+        and find the professional path that matches your interests.
+    </p>
+</section>
+
+<div class="container">
+
+    <div class="section-heading">
+        <h2>Find Your Career</h2>
+        <p>Search and filter careers to discover opportunities that match you.</p>
+    </div>
+
+    <!-- Search and Filters -->
+
+    <div class="filter-box">
+
+        <label for="careerSearch">Search Career</label>
+
+        <input
+            type="text"
+            id="careerSearch"
+            placeholder="Search career name, skills or description..."
+        >
+
+        <div class="filter-row">
+
+            <div>
+                <label for="interestFilter">Filter by Interest</label>
+
+                <select id="interestFilter">
+                    <option value="">All Interests</option>
+                    <option value="programming">Programming</option>
+                    <option value="data analysis">Data Analysis</option>
+                    <option value="designing">Designing</option>
+                    <option value="cybersecurity">Cybersecurity</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="subjectFilter">Filter by Subject</label>
+
+                <select id="subjectFilter">
+                    <option value="">All Subjects</option>
+                    <option value="computer science">Computer Science</option>
+                    <option value="mathematics">Mathematics</option>
+                    <option value="physics">Physics</option>
+                    <option value="arts">Arts</option>
+                </select>
+            </div>
+
+        </div>
+
+        <label class="favorite-filter">
+            <input type="checkbox" id="favoritesOnly">
+            Show Only My Favorite Careers
+        </label>
+
+        <p class="favorite-count" id="favoriteCount">
+            Favorite Careers: 0
+        </p>
+
+        <button type="button" class="btn btn-outline" onclick="clearFilters()">
+            Clear Filters
+        </button>
+
+    </div>
+
+    <!-- Career Comparison Controls -->
+
+    <div class="compare-section">
+
+        <h2>Compare Two Careers</h2>
+
+        <p>
+            Select any two careers to compare their descriptions,
+            required skills and job opportunities.
+        </p>
+
+        <p id="selectedCount">0 of 2 careers selected</p>
+
+        <button
+            type="button"
+            class="btn"
+            onclick="compareCareers()"
+        >
+            Compare Selected Careers
+        </button>
+
+    </div>
+
+    <p class="result-count" id="resultCount"></p>
+
+    <!-- Career Cards -->
+
+    <div id="careerList">
+
+        {% for career, details in careers.items() %}
+
+        <div
+            class="career-card"
+            data-career="{{ career }}"
+            data-interests="{{ details.interests | join(',') | lower }}"
+            data-subjects="{{ details.subjects | join(',') | lower }}"
+        >
+
+            <div class="career-icon">✦</div>
+
+            <h2>{{ career }}</h2>
+
+            <p>{{ details.description }}</p>
+
+            <h3>Required Skills</h3>
+
+            <ul>
+                {% for skill in details.skills %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+
+            <h3>Job Opportunities</h3>
+
+            <ul>
+                {% for opportunity in details.opportunities %}
+                    <li>{{ opportunity }}</li>
+                {% endfor %}
+            </ul>
+
+            <div class="card-actions">
+
+                <a
+                    href="{{ url_for('career_details', career_name=career) }}"
+                    class="btn btn-dark"
+                >
+                    View Details
+                </a>
+
+                <button
+                    type="button"
+                    class="btn favorite-btn"
+                    data-career="{{ career }}"
+                >
+                    ♡ Add to Favorites
+                </button>
+
+            </div>
+
+            <label class="compare-select">
+                <input type="checkbox" class="compare-checkbox">
+                Select for Comparison
+            </label>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        <h3>No Careers Found!</h3>
+        <p>Try another search or change your filters.</p>
+    </div>
+
+    <!-- Comparison Result -->
+
+    <div id="comparisonResult">
+
+        <h2>Career Comparison Result</h2>
+
+        <div id="comparisonContent"></div>
+
+        <button
+            type="button"
+            class="btn btn-dark"
+            onclick="closeComparison()"
+        >
+            Close Comparison
+        </button>
+
+    </div>
+
+    <div class="card-actions" style="margin-top: 30px;">
+        <a href="/" class="btn btn-dark">← Back to Home</a>
+        <a href="/assessment" class="btn">Take Assessment →</a>
+    </div>
+
+</div>
+
+<footer class="footer">
+    <p>© 2026 <span>CareerAI</span> | Discover Your Future Career</p>
+</footer>
+
+<script>
+
+    const searchInput = document.getElementById("careerSearch");
+    const interestFilter = document.getElementById("interestFilter");
+    const subjectFilter = document.getElementById("subjectFilter");
+    const favoritesOnly = document.getElementById("favoritesOnly");
+
+    const careerCards = document.querySelectorAll(".career-card");
+    const resultCount = document.getElementById("resultCount");
+    const noResults = document.getElementById("noResults");
+
+    const checkboxes = document.querySelectorAll(".compare-checkbox");
+    const selectedCount = document.getElementById("selectedCount");
+
+    const favoriteButtons = document.querySelectorAll(".favorite-btn");
+    const favoriteCount = document.getElementById("favoriteCount");
+
+    // Load saved favorites
+
+    const STORAGE_KEY = "careerAI_favoriteCareers";
+
+    function loadFavorites() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+            if (!Array.isArray(saved)) {
+                return new Set();
+            }
+
+            return new Set(
+                saved.filter(item => typeof item === "string")
+            );
+
+        } catch (error) {
+            return new Set();
+        }
+    }
+
+    let favoriteCareers = loadFavorites();
+
+    // Save favorites
+
+    function saveFavorites() {
+        try {
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(Array.from(favoriteCareers))
+            );
+        } catch (error) {
+            alert("Favorites could not be saved in this browser.");
+        }
+    }
+
+    // Update favorite buttons
+
+    function updateFavoriteButtons() {
+
+        favoriteButtons.forEach(function(button) {
+
+            const career = button.dataset.career;
+
+            if (favoriteCareers.has(career)) {
+
+                button.innerText = "♥ Remove from Favorites";
+                button.classList.add("saved");
+
+            } else {
+
+                button.innerText = "♡ Add to Favorites";
+                button.classList.remove("saved");
+
+            }
+
+        });
+
+        favoriteCount.innerText =
+            "Favorite Careers: " + favoriteCareers.size;
+    }
+
+    // Add or remove favorites
+
+    favoriteButtons.forEach(function(button) {
+
+        button.addEventListener("click", function() {
+
+            const career = button.dataset.career;
+
+            if (favoriteCareers.has(career)) {
+                favoriteCareers.delete(career);
+            } else {
+                favoriteCareers.add(career);
+            }
+
+            saveFavorites();
+            updateFavoriteButtons();
+            filterCareers();
+
+        });
+
+    });
+
+    // Search and filter careers
+
+    function filterCareers() {
+
+        const searchText = searchInput.value.toLowerCase().trim();
+        const selectedInterest = interestFilter.value.toLowerCase();
+        const selectedSubject = subjectFilter.value.toLowerCase();
+        const showFavorites = favoritesOnly.checked;
+
+        let visibleCount = 0;
+
+        careerCards.forEach(function(card) {
+
+            const cardText = card.innerText.toLowerCase();
+
+            const interests = card.dataset.interests.toLowerCase();
+            const subjects = card.dataset.subjects.toLowerCase();
+
+            const career = card.dataset.career;
+
+            const matchesSearch = cardText.includes(searchText);
+
+            const matchesInterest =
+                !selectedInterest ||
+                interests.split(",").includes(selectedInterest);
+
+            const matchesSubject =
+                !selectedSubject ||
+                subjects.split(",").includes(selectedSubject);
+
+            const matchesFavorite =
+                !showFavorites || favoriteCareers.has(career);
+
+            if (
+                matchesSearch &&
+                matchesInterest &&
+                matchesSubject &&
+                matchesFavorite
+            ) {
+
+                card.style.display = "block";
+                visibleCount++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+        resultCount.innerText =
+            "Showing " + visibleCount + " of " +
+            careerCards.length + " Careers";
+
+        noResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+    // Clear filters
+
+    function clearFilters() {
+
+        searchInput.value = "";
+        interestFilter.value = "";
+        subjectFilter.value = "";
+        favoritesOnly.checked = false;
+
+        filterCareers();
+    }
+
+    // Update comparison count
+
+    function updateSelectedCount() {
+
+        const selected = document.querySelectorAll(
+            ".compare-checkbox:checked"
+        );
+
+        selectedCount.innerText =
+            selected.length + " of 2 careers selected";
+    }
+
+    // Allow only two selections
+
+    checkboxes.forEach(function(checkbox) {
+
+        checkbox.addEventListener("change", function() {
+
+            const selected = document.querySelectorAll(
+                ".compare-checkbox:checked"
+            );
+
+            if (selected.length > 2) {
+
+                checkbox.checked = false;
+
+                alert("You can select only two careers at a time.");
+
+            }
+
+            updateSelectedCount();
+
+        });
+
+    });
+
+    // Compare selected careers
+
+    function compareCareers() {
+
+        const selected = document.querySelectorAll(
+            ".compare-checkbox:checked"
+        );
+
+        if (selected.length !== 2) {
+
+            alert("Please select exactly two careers to compare.");
+            return;
+
+        }
+
+        const card1 = selected[0].closest(".career-card");
+        const card2 = selected[1].closest(".career-card");
+
+        const career1 = getCareerData(card1);
+        const career2 = getCareerData(card2);
+
+        const comparisonContent =
+            document.getElementById("comparisonContent");
+
+        comparisonContent.innerHTML = "";
+
+        const table = document.createElement("table");
+        table.className = "comparison-table";
+
+        const rows = [
+            ["Category", career1.name, career2.name],
+            ["Description", career1.description, career2.description],
+            ["Required Skills", career1.skills, career2.skills],
+            ["Job Opportunities", career1.opportunities, career2.opportunities]
+        ];
+
+        rows.forEach(function(row, index) {
+
+            const tr = document.createElement("tr");
+
+            row.forEach(function(value) {
+
+                const cell = document.createElement(
+                    index === 0 ? "th" : "td"
+                );
+
+                if (Array.isArray(value)) {
+
+                    const ul = document.createElement("ul");
+
+                    value.forEach(function(item) {
+
+                        const li = document.createElement("li");
+                        li.textContent = item;
+                        ul.appendChild(li);
+
+                    });
+
+                    cell.appendChild(ul);
+
+                } else {
+
+                    cell.textContent = value;
+
+                }
+
+                tr.appendChild(cell);
+
+            });
+
+            table.appendChild(tr);
+
+        });
+
+        comparisonContent.appendChild(table);
+
+        document.getElementById("comparisonResult").style.display = "block";
+
+        document.getElementById("comparisonResult").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+    // Get career information
+
+    function getCareerData(card) {
+
+        const name = card.dataset.career;
+
+        const description = card.querySelector("p").innerText;
+
+        const lists = card.querySelectorAll("ul");
+
+        const skills = Array.from(lists[0].querySelectorAll("li"))
+            .map(function(li) {
+                return li.innerText;
+            });
+
+        const opportunities = Array.from(lists[1].querySelectorAll("li"))
+            .map(function(li) {
+                return li.innerText;
+            });
+
+        return {
+            name: name,
+            description: description,
+            skills: skills,
+            opportunities: opportunities
+        };
+    }
+
+    // Close comparison
+
+    function closeComparison() {
+
+        document.getElementById("comparisonResult").style.display = "none";
+
+    }
+
+    // Event listeners
+
+    searchInput.addEventListener("input", filterCareers);
+    interestFilter.addEventListener("change", filterCareers);
+    subjectFilter.addEventListener("change", filterCareers);
+    favoritesOnly.addEventListener("change", filterCareers);
+
+    // Initial setup
+
+    updateFavoriteButtons();
+    filterCareers();
+    updateSelectedCount();
+
+</script>
+
+</body>
+</html>
+
+
+
+

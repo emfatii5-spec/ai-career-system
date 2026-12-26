@@ -1,0 +1,163 @@
+
+from flask import Flask, render_template, request
+import mysql.connector
+import re
+from career_data import recommend_career, career_data
+
+app = Flask(__name__)
+
+
+# MySQL Database Connection
+def get_db_connection():
+    return mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password="imanrasheed@12??",
+        database="career_ai"
+    )
+
+
+# Home Page
+@app.route('/')
+def home():
+    return render_template('index.html')
+
+
+# Assessment Page
+@app.route('/assessment')
+def assessment():
+    return render_template('assessment.html')
+
+
+# All Careers Page
+@app.route('/careers')
+def careers():
+    return render_template(
+        'careers.html',
+        careers=career_data
+    )
+
+
+# Submit Assessment
+@app.route('/submit', methods=['POST'])
+def submit():
+
+    student_name = request.form.get('student_name', '').strip()
+    education = request.form.get('education', '').strip()
+    interest = request.form.get('interest', '').strip()
+    subject = request.form.get('subject', '').strip()
+
+    # Allowed values
+    allowed_education = ["Matric", "Intermediate", "BS"]
+    allowed_interests = [
+        "Programming",
+        "Data Analysis",
+        "Designing",
+        "Cybersecurity"
+    ]
+    allowed_subjects = [
+        "Computer Science",
+        "Mathematics",
+        "Physics",
+        "Arts"
+    ]
+
+    # Server-side validation
+    if not re.fullmatch(r"[A-Za-z ]{2,100}", student_name):
+        return "Invalid Name! Please enter letters only.", 400
+
+    if education not in allowed_education:
+        return "Please select a valid education.", 400
+
+    if interest not in allowed_interests:
+        return "Please select a valid interest.", 400
+
+    if subject not in allowed_subjects:
+        return "Please select a valid subject.", 400
+
+    # Career Recommendation
+    career, score, career_details = recommend_career(
+        interest, subject
+    )
+
+    matching_percentage = round((score / 3) * 100)
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        query = """
+        INSERT INTO students
+        (student_name, education, interest, subject, recommended_career)
+        VALUES (%s, %s, %s, %s, %s)
+        """
+
+        values = (
+            student_name,
+            education,
+            interest,
+            subject,
+            career
+        )
+
+        cursor.execute(query, values)
+        connection.commit()
+
+        return render_template(
+            'result.html',
+            student_name=student_name,
+            education=education,
+            interest=interest,
+            subject=subject,
+            career=career,
+            score=score,
+            matching_percentage=matching_percentage,
+            career_details=career_details
+        )
+
+    except mysql.connector.Error as error:
+        return f"Database Error: {error}"
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+
+# Student Records Page
+@app.route('/students')
+def students():
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute("SELECT * FROM students")
+        records = cursor.fetchall()
+
+        return render_template(
+            'students.html',
+            records=records
+        )
+
+    except mysql.connector.Error as error:
+        return f"Database Error: {error}"
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if connection and connection.is_connected():
+            connection.close()
+
+
+if __name__ == '__main__':
+    app.run(debug=True)

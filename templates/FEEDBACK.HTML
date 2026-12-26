@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback Management - CareerAI</title>
+
+<style>
+:root {
+    --navy: #101D35;
+    --navy-light: #192B49;
+    --teal: #18B6A4;
+    --teal-dark: #109889;
+    --bg: #F3F7FA;
+    --white: #FFFFFF;
+    --text: #26364B;
+    --muted: #718096;
+    --border: #E3EAF0;
+    --gold: #D99A17;
+    --red: #D9534F;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+nav {
+    background: var(--navy);
+    color: white;
+    padding: 17px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--teal);
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.logo h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.logo span {
+    color: var(--teal);
+}
+
+.nav-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.10);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    background: var(--teal-dark);
+}
+
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px 45px;
+}
+
+.page-heading {
+    margin-bottom: 24px;
+}
+
+.page-heading h1 {
+    color: var(--navy);
+    margin: 0 0 8px;
+    font-size: 28px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.summary-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px 23px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 15px rgba(16,29,53,0.04);
+}
+
+.summary-card span {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.summary-card h2 {
+    color: var(--navy);
+    font-size: 29px;
+    margin: 9px 0 0;
+}
+
+.filter-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 15px rgba(16,29,53,0.04);
+}
+
+.filter-box h2 {
+    color: var(--navy);
+    font-size: 18px;
+    margin: 0 0 17px;
+}
+
+.filter-form {
+    display: grid;
+    grid-template-columns: 1fr 210px auto auto;
+    gap: 12px;
+}
+
+.filter-form input,
+.filter-form select {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+    color: var(--text);
+}
+
+.filter-form input:focus,
+.filter-form select:focus {
+    border-color: var(--teal);
+}
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 17px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.2s;
+}
+
+.btn-search {
+    background: var(--teal);
+    color: white;
+}
+
+.btn-search:hover {
+    background: var(--teal-dark);
+}
+
+.btn-reset {
+    background: #EAF0F5;
+    color: var(--navy);
+}
+
+.btn-reset:hover {
+    background: #DCE5EC;
+}
+
+.feedback-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 23px;
+    box-shadow: 0 4px 15px rgba(16,29,53,0.04);
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+    color: var(--navy);
+    font-size: 19px;
+    margin: 0;
+}
+
+.result-count {
+    background: #E5F7F5;
+    color: var(--teal-dark);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.feedback-list {
+    display: grid;
+    gap: 15px;
+}
+
+.feedback-item {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--teal);
+    border-radius: 10px;
+    padding: 18px;
+    background: #FAFCFE;
+}
+
+.feedback-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.student-info h3 {
+    color: var(--navy);
+    font-size: 16px;
+    margin: 0 0 5px;
+}
+
+.student-info small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stars {
+    color: var(--gold);
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.feedback-message {
+    color: #536579;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.feedback-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 13px;
+}
+
+.feedback-date {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.delete-btn {
+    background: #FDECEC;
+    color: var(--red);
+    border: 1px solid #F6D0D0;
+    padding: 9px 13px;
+}
+
+.delete-btn:hover {
+    background: var(--red);
+    color: white;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 45px 15px;
+    background: #F7FAFC;
+    border-radius: 10px;
+    color: var(--muted);
+}
+
+.empty-state h3 {
+    color: var(--navy);
+    margin: 0 0 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: var(--muted);
+    font-size: 13px;
+    background: white;
+    border-top: 1px solid var(--border);
+}
+
+footer span {
+    color: var(--teal-dark);
+    font-weight: bold;
+}
+
+@media (max-width: 750px) {
+    .filter-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .filter-form input {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        margin: 22px auto;
+        padding: 0 14px 30px;
+    }
+
+    .filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-form input {
+        grid-column: auto;
+    }
+
+    .feedback-panel,
+    .filter-box {
+        padding: 16px;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <div class="logo-icon">✦</div>
+        <h2>Career<span>AI</span> Admin</h2>
+    </div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('admin_dashboard') }}">← Dashboard</a>
+        <a href="{{ url_for('admin_logout') }}">Logout ↗</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="page-heading">
+        <h1>Student Feedback Management</h1>
+        <p>Search, filter and manage ratings and comments submitted by students.</p>
+    </div>
+
+    <div class="summary-card">
+        <span>Total Feedback Received</span>
+        <h2>{{ total_feedback }}</h2>
+    </div>
+
+    <section class="filter-box">
+        <h2>Search and Filter Feedback</h2>
+
+        <form class="filter-form" method="GET"
+              action="{{ url_for('admin_feedback') }}">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search student name or comment..."
+                value="{{ search_query }}"
+            >
+
+            <select name="rating">
+                <option value="">All Ratings</option>
+                <option value="5" {% if selected_rating == "5" %}selected{% endif %}>5 Stars</option>
+                <option value="4" {% if selected_rating == "4" %}selected{% endif %}>4 Stars</option>
+                <option value="3" {% if selected_rating == "3" %}selected{% endif %}>3 Stars</option>
+                <option value="2" {% if selected_rating == "2" %}selected{% endif %}>2 Stars</option>
+                <option value="1" {% if selected_rating == "1" %}selected{% endif %}>1 Star</option>
+            </select>
+
+            <button class="btn btn-search" type="submit">
+                Search
+            </button>
+
+            <a class="btn btn-reset" href="{{ url_for('admin_feedback') }}">
+                Reset
+            </a>
+
+        </form>
+    </section>
+
+    <section class="feedback-panel">
+
+        <div class="panel-heading">
+            <h2>Feedback Records</h2>
+
+            <span class="result-count">
+                {{ feedback_records|length }} result(s)
+            </span>
+        </div>
+
+        {% if feedback_records %}
+
+            <div class="feedback-list">
+
+                {% for item in feedback_records %}
+
+                    <article class="feedback-item">
+
+                        <div class="feedback-top">
+
+                            <div class="student-info">
+                                <h3>{{ item.student_name }}</h3>
+                                <small>
+                                    Student ID: {{ item.student_id }}
+                                    &nbsp; | &nbsp;
+                                    Feedback ID: {{ item.id }}
+                                </small>
+                            </div>
+
+                            <div class="stars" aria-label="{{ item.rating }} out of 5 stars">
+                                {% for number in range(1, 6) %}
+                                    {% if number <= item.rating %}
+                                        ★
+                                    {% else %}
+                                        ☆
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+
+                        </div>
+
+                        <p class="feedback-message">
+                            {% if item.feedback %}
+                                {{ item.feedback }}
+                            {% else %}
+                                No written comment provided.
+                            {% endif %}
+                        </p>
+
+                        <div class="feedback-bottom">
+
+                            <span class="feedback-date">
+                                Submitted: {{ item.created_at }}
+                            </span>
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('delete_feedback', feedback_id=item.id) }}"
+                                onsubmit="return confirm('Are you sure you want to delete this feedback?');"
+                            >
+                                <input type="hidden" name="q" value="{{ search_query }}">
+                                <input type="hidden" name="rating" value="{{ selected_rating }}">
+
+                                <button class="btn delete-btn" type="submit">
+                                    Delete Feedback
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                <h3>No Feedback Found</h3>
+                <p>
+                    {% if search_query or selected_rating %}
+                        Try changing your search term or rating filter.
+                    {% else %}
+                        Student feedback will appear here when submitted.
+                    {% endif %}
+                </p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+<footer>
+    © 2026 <span>CareerAI</span> | Feedback Management
+</footer>
+
+</body>
+</html>

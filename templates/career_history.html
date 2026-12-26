@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career History - CareerAI</title>
+
+    <style>
+        :root {
+            --navy: #101D35;
+            --navy-light: #1C3855;
+            --teal: #18B6A4;
+            --teal-dark: #109889;
+            --bg: #F3F7FA;
+            --white: #FFFFFF;
+            --text: #26364B;
+            --muted: #718096;
+            --border: #E3EAF0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* Navigation */
+
+        nav {
+            background: var(--navy);
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--teal);
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            font-size: 21px;
+        }
+
+        .logo h2 {
+            font-size: 22px;
+        }
+
+        .logo span {
+            color: var(--teal);
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            background: rgba(255,255,255,0.10);
+            padding: 10px 16px;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            background: var(--teal-dark);
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 1300px;
+            margin: 35px auto;
+            padding: 0 22px 40px;
+        }
+
+        /* Hero */
+
+        .hero {
+            background: linear-gradient(120deg, var(--navy), var(--navy-light));
+            color: white;
+            padding: 32px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(24,182,164,0.17);
+            color: #6DE0D1;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #CBD7E5;
+            line-height: 1.6;
+        }
+
+        /* History Box */
+
+        .history-box {
+            background: white;
+            padding: 25px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(16,29,53,0.04);
+        }
+
+        .history-heading {
+            margin-bottom: 20px;
+        }
+
+        .history-heading h2 {
+            color: var(--navy);
+            font-size: 20px;
+            margin-bottom: 7px;
+        }
+
+        .history-heading p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Table */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--navy);
+            color: white;
+            padding: 16px 13px;
+            text-align: left;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 13px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            line-height: 1.6;
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        tbody tr:nth-child(even) {
+            background: #F7FAFC;
+        }
+
+        tbody tr:hover {
+            background: #EAF8F6;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .id-badge {
+            background: #E5F7F5;
+            color: var(--teal-dark);
+            padding: 5px 9px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .recommendation {
+            display: inline-block;
+            background: #EAF0F7;
+            color: var(--navy);
+            padding: 6px 9px;
+            border-radius: 6px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .date-text {
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        /* Empty State */
+
+        .empty {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .empty-icon {
+            width: 65px;
+            height: 65px;
+            display: grid;
+            place-items: center;
+            background: #E5F7F5;
+            color: var(--teal-dark);
+            border-radius: 50%;
+            font-size: 29px;
+            margin: 0 auto 18px;
+        }
+
+        .empty h3 {
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Navigation Buttons */
+
+        .bottom-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: var(--navy);
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--navy-light);
+            transform: translateY(-2px);
+        }
+
+        .student-btn {
+            display: inline-block;
+            background: var(--teal);
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .student-btn:hover {
+            background: var(--teal-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+
+        footer {
+            background: white;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 22px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--teal-dark);
+            font-weight: bold;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 650px) {
+            .container {
+                padding: 0 13px 30px;
+                margin: 20px auto;
+            }
+
+            .hero {
+                padding: 24px 19px;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+
+            .history-box {
+                padding: 16px;
+            }
+
+            .bottom-actions a {
+                text-align: center;
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<nav>
+    <div class="logo">
+        <div class="logo-icon">✦</div>
+        <h2>Career<span>AI</span></h2>
+    </div>
+
+    <a href="{{ url_for('admin_dashboard') }}" class="nav-link">
+        Admin Dashboard ↗
+    </a>
+</nav>
+
+<div class="container">
+
+    <!-- Page Header -->
+
+    <section class="hero">
+        <div class="hero-label">ADMIN MANAGEMENT</div>
+
+        <h1>Career Recommendation History</h1>
+
+        <p>
+            Review previous student assessments and explore
+            their top three recommended career paths.
+        </p>
+    </section>
+
+    <!-- History Records -->
+
+    <div class="history-box">
+
+        {% if history_records %}
+
+        <div class="history-heading">
+            <h2>Assessment History</h2>
+            <p>
+                Previous assessments and their career recommendations
+            </p>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student Name</th>
+                        <th>Education</th>
+                        <th>Interest</th>
+                        <th>Subject</th>
+                        <th>1st Recommendation</th>
+                        <th>2nd Recommendation</th>
+                        <th>3rd Recommendation</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in history_records %}
+
+                    <tr>
+                        <td>
+                            <span class="id-badge">
+                                {{ record.id }}
+                            </span>
+                        </td>
+
+                        <td>{{ record.student_name }}</td>
+                        <td>{{ record.education }}</td>
+                        <td>{{ record.interest }}</td>
+                        <td>{{ record.subject }}</td>
+
+                        <td>
+                            <span class="recommendation">
+                                {{ record.first_career or 'N/A' }}
+                                ({{ record.first_percentage if record.first_percentage is not none else 0 }}%)
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="recommendation">
+                                {{ record.second_career or 'N/A' }}
+                                ({{ record.second_percentage if record.second_percentage is not none else 0 }}%)
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="recommendation">
+                                {{ record.third_career or 'N/A' }}
+                                ({{ record.third_percentage if record.third_percentage is not none else 0 }}%)
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="date-text">
+                                {{ record.created_at }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            <div class="empty-icon">◷</div>
+
+            <h3>No Recommendation History Found</h3>
+
+            <p>
+                Student assessment records will appear here
+                after students complete their career assessments.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Bottom Navigation -->
+
+    <div class="bottom-actions">
+
+        <a href="{{ url_for('admin_dashboard') }}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+        <a href="{{ url_for('students') }}" class="student-btn">
+            View Student Records
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 <span>CareerAI</span> | Career Recommendation History
+</footer>
+
+</body>
+</html>
+

@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile - CareerAI</title>
+
+    <style>
+        :root {
+            --navy: #101D35;
+            --navy-light: #1C3855;
+            --teal: #18B6A4;
+            --teal-dark: #109889;
+            --bg: #F3F7FA;
+            --white: #FFFFFF;
+            --text: #26364B;
+            --muted: #718096;
+            --border: #E3EAF0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        nav {
+            background: var(--navy);
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--teal);
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            font-size: 21px;
+        }
+
+        .logo h2 { font-size: 22px; }
+        .logo span { color: var(--teal); }
+
+        .nav-link {
+            color: white;
+            background: rgba(255,255,255,0.10);
+            padding: 10px 16px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .nav-link:hover { background: var(--teal-dark); }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 22px 40px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, var(--navy), var(--navy-light));
+            color: white;
+            padding: 32px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(24,182,164,0.17);
+            color: #6DE0D1;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 13px;
+        }
+
+        .hero h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #CBD7E5;
+            line-height: 1.6;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 15px rgba(16,29,53,0.04);
+        }
+
+        .section-title {
+            color: var(--navy);
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+        }
+
+        .info-box {
+            background: #F7FAFC;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 17px;
+        }
+
+        .info-box small {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 9px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-box h3 {
+            color: var(--navy);
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .history-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .history-item {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            background: #FAFCFE;
+            margin-bottom: 12px;
+        }
+
+        .history-item h3 {
+            color: var(--navy);
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .history-item p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .percentage {
+            background: #E5F7F5;
+            color: var(--teal-dark);
+            padding: 9px 13px;
+            border-radius: 7px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .date-text {
+            margin-top: 15px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .empty {
+            padding: 22px;
+            background: #F7FAFC;
+            border-radius: 9px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .back-btn, .home-btn, .pdf-btn {
+            padding: 12px 19px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            background: var(--navy);
+            color: white;
+        }
+
+        .back-btn:hover { background: var(--navy-light); }
+
+        .home-btn {
+            background: white;
+            color: var(--navy);
+            border: 1px solid var(--border);
+        }
+
+        .home-btn:hover {
+            border-color: var(--teal);
+            color: var(--teal-dark);
+        }
+
+        .pdf-btn {
+            background: var(--teal);
+            color: white;
+        }
+
+        .pdf-btn:hover {
+            background: var(--teal-dark);
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: var(--muted);
+            font-size: 13px;
+            background: white;
+            border-top: 1px solid var(--border);
+        }
+
+        footer span {
+            color: var(--teal-dark);
+            font-weight: bold;
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                margin: 20px auto;
+                padding: 0 13px 30px;
+            }
+
+            .hero { padding: 24px 19px; }
+            .hero h1 { font-size: 23px; }
+            .section-card { padding: 17px; }
+            .profile-grid { grid-template-columns: 1fr; }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .actions a {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <div class="logo-icon">✦</div>
+        <h2>Career<span>AI</span></h2>
+    </div>
+
+    <a href="{{ url_for('admin_dashboard') }}" class="nav-link">
+        Admin Dashboard ↗
+    </a>
+</nav>
+
+<div class="container">
+
+    <section class="hero">
+        <div class="hero-label">STUDENT MANAGEMENT</div>
+        <h1>Student Profile</h1>
+        <p>Complete assessment information and career recommendation details.</p>
+    </section>
+
+    <!-- Student Information -->
+
+    <section class="section-card">
+
+        <h2 class="section-title">Personal & Academic Information</h2>
+
+        <div class="profile-grid">
+
+            <div class="info-box">
+                <small>Student ID</small>
+                <h3>#{{ student.id }}</h3>
+            </div>
+
+            <div class="info-box">
+                <small>Student Name</small>
+                <h3>{{ student.student_name }}</h3>
+            </div>
+
+            <div class="info-box">
+                <small>Education Level</small>
+                <h3>{{ student.education }}</h3>
+            </div>
+
+            <div class="info-box">
+                <small>Interest Area</small>
+                <h3>{{ student.interest }}</h3>
+            </div>
+
+            <div class="info-box">
+                <small>Favorite Subject</small>
+                <h3>{{ student.subject }}</h3>
+            </div>
+
+            <div class="info-box">
+                <small>Recommended Career</small>
+                <h3>{{ student.recommended_career }}</h3>
+            </div>
+
+        </div>
+
+        {% if student.created_at %}
+        <p class="date-text">
+            Assessment Date: {{ student.created_at }}
+        </p>
+        {% endif %}
+
+    </section>
+
+    <!-- Career Recommendation History -->
+
+    <section class="section-card">
+
+        <h2 class="section-title">Career Recommendation History</h2>
+
+        {% if history_records %}
+
+            {% for record in history_records %}
+
+                <div class="history-item">
+                    <div>
+                        <h3>1st Recommendation: {{ record.first_career or 'N/A' }}</h3>
+                        <p>Top career recommendation</p>
+                    </div>
+
+                    <span class="percentage">
+                        {{ record.first_percentage if record.first_percentage is not none else 0 }}%
+                    </span>
+                </div>
+
+                {% if record.second_career %}
+                <div class="history-item">
+                    <div>
+                        <h3>2nd Recommendation: {{ record.second_career }}</h3>
+                        <p>Second career recommendation</p>
+                    </div>
+
+                    <span class="percentage">
+                        {{ record.second_percentage if record.second_percentage is not none else 0 }}%
+                    </span>
+                </div>
+                {% endif %}
+
+                {% if record.third_career %}
+                <div class="history-item">
+                    <div>
+                        <h3>3rd Recommendation: {{ record.third_career }}</h3>
+                        <p>Third career recommendation</p>
+                    </div>
+
+                    <span class="percentage">
+                        {{ record.third_percentage if record.third_percentage is not none else 0 }}%
+                    </span>
+                </div>
+                {% endif %}
+
+                <p class="date-text">
+                    Recorded on: {{ record.created_at }}
+                </p>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                No career recommendation history found for this student.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- Profile Actions -->
+
+    <div class="actions">
+
+        <a href="{{ url_for('download_student_pdf', student_id=student.id) }}"
+           class="pdf-btn">
+            ↓ Download PDF Report
+        </a>
+
+        <a href="{{ url_for('students') }}" class="back-btn">
+            ← Back to Student Records
+        </a>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="home-btn">
+            Admin Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 <span>CareerAI</span> | Student Profile Management
+</footer>
+
+</body>
+</html>

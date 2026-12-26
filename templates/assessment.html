@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Assessment | CareerAI</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy: #08172D;
+            --navy2: #102743;
+            --teal: #08C6C0;
+            --mint: #70F4E8;
+            --light: #F3F7FC;
+            --white: #FFFFFF;
+            --text: #26364A;
+            --muted: #6D7D91;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--navy);
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo span { color: var(--teal); }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #DCE8F5;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--teal); }
+
+        .hero {
+            background: linear-gradient(120deg, var(--navy), var(--navy2));
+            text-align: center;
+            padding: 45px 20px 85px;
+            color: white;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            color: var(--mint);
+            background: rgba(8,198,192,0.12);
+            border: 1px solid rgba(112,244,232,0.4);
+            padding: 8px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 { font-size: 36px; margin-bottom: 12px; }
+        .hero h1 span { color: var(--teal); }
+
+        .hero p {
+            color: #C7D6E8;
+            max-width: 600px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 92%;
+            margin: -45px auto 45px;
+            position: relative;
+            background: white;
+            padding: 35px;
+            border-radius: 17px;
+            box-shadow: 0 10px 35px rgba(8,23,45,0.10);
+            border: 1px solid #E4ECF4;
+        }
+
+        .form-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .form-heading h2 {
+            color: var(--navy);
+            font-size: 23px;
+            margin-bottom: 9px;
+        }
+
+        .form-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .account-note {
+            background: #E9FAF8;
+            border: 1px solid #B9EFEB;
+            padding: 13px;
+            border-radius: 9px;
+            color: #087F7B;
+            font-size: 13px;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .account-note a {
+            color: #087F7B;
+            font-weight: bold;
+        }
+
+        .progress-line {
+            height: 5px;
+            width: 100%;
+            background: #E5EDF5;
+            border-radius: 10px;
+            margin: 20px 0 25px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 100%;
+            height: 100%;
+            background: var(--teal);
+            border-radius: 10px;
+        }
+
+        .form-group { margin-bottom: 21px; }
+
+        label {
+            display: block;
+            color: var(--navy);
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        .field-icon { color: #078E89; margin-right: 5px; }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #D8E2ED;
+            border-radius: 9px;
+            font-size: 14px;
+            color: var(--text);
+            background: #FBFCFE;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(8,198,192,0.13);
+            background: white;
+        }
+
+        input:read-only {
+            background: #EAF0F5;
+            cursor: not-allowed;
+        }
+
+        input::placeholder { color: #9AA8B8; }
+        select { cursor: pointer; }
+
+        .field-note {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 12px;
+            background: var(--teal);
+            color: var(--navy);
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #06AAA5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(8,198,192,0.2);
+        }
+
+        .home-btn {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #087F7B;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .home-btn:hover { text-decoration: underline; }
+
+        .footer {
+            background: var(--navy);
+            padding: 22px;
+            text-align: center;
+            color: #B9C9DB;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .footer span { color: var(--teal); font-weight: bold; }
+
+        @media (max-width: 600px) {
+            .navbar { justify-content: center; }
+            .nav-links { justify-content: center; gap: 15px; }
+            .hero h1 { font-size: 29px; }
+            .container { padding: 23px 19px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Career<span>AI</span></a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/careers">Explore Careers</a>
+        <a href="/assessment">Assessment</a>
+
+        {% if session.get('student_account_id') %}
+            <a href="/student/dashboard">My Dashboard</a>
+            <a href="/student/logout">Logout</a>
+        {% else %}
+            <a href="/student/login">Student Login</a>
+            <a href="/student/register">Register</a>
+        {% endif %}
+
+        <a href="/admin/login">Admin</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <span class="hero-tag">PERSONAL CAREER GUIDANCE</span>
+    <h1>Career <span>Assessment</span></h1>
+
+    <p>
+        Tell us about your education, interests and favorite subject.
+        Discover career options that match your preferences.
+    </p>
+</section>
+
+<div class="container">
+
+    <div class="form-heading">
+        <h2>Complete Your Assessment</h2>
+        <p>
+            Fill in the information below to explore your career possibilities.
+        </p>
+    </div>
+
+    {% if session.get('student_account_id') %}
+        <div class="account-note">
+            You are logged in as
+            <strong>{{ session.get('student_name') }}</strong>.
+            Your new assessment will be saved to your student account.
+        </div>
+    {% else %}
+        <div class="account-note">
+            Want to save your career recommendations in your personal dashboard?
+            <a href="/student/register">Create a student account</a>
+            or <a href="/student/login">login</a> before starting.
+        </div>
+    {% endif %}
+
+    <div class="progress-line">
+        <div class="progress-fill"></div>
+    </div>
+
+    <form action="/submit" method="POST">
+
+        <div class="form-group">
+            <label for="student_name">
+                <span class="field-icon">✦</span> Student Name
+            </label>
+
+            <input
+                type="text"
+                id="student_name"
+                name="student_name"
+                placeholder="Enter your full name"
+                value="{{ session.get('student_name', '') }}"
+                pattern="[A-Za-z ]{2,100}"
+                title="Please enter letters only"
+                minlength="2"
+                maxlength="100"
+                {% if session.get('student_account_id') %}readonly{% endif %}
+                required
+            >
+
+            <p class="field-note">
+                {% if session.get('student_account_id') %}
+                    Your registered account name is being used.
+                {% else %}
+                    Enter your name using English letters.
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="form-group">
+            <label for="education">
+                <span class="field-icon">✦</span> Your Education
+            </label>
+
+            <select id="education" name="education" required>
+                <option value="">Select Education</option>
+                <option value="Matric">Matric</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="BS">BS</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="interest">
+                <span class="field-icon">✦</span> Your Interest
+            </label>
+
+            <select id="interest" name="interest" required>
+                <option value="">Select Interest</option>
+                <option value="Programming">Programming</option>
+                <option value="Data Analysis">Data Analysis</option>
+                <option value="Designing">Designing</option>
+                <option value="Cybersecurity">Cybersecurity</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="subject">
+                <span class="field-icon">✦</span> Your Favorite Subject
+            </label>
+
+            <select id="subject" name="subject" required>
+                <option value="">Select Subject</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Physics">Physics</option>
+                <option value="Arts">Arts</option>
+            </select>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Submit Assessment →
+        </button>
+
+    </form>
+
+    <a href="/" class="home-btn">← Back to Home</a>
+</div>
+
+<footer class="footer">
+    <p>© 2026 <span>CareerAI</span> | Discover Your Future Career</p>
+</footer>
+
+</body>
+</html>
+
+
+
+
+

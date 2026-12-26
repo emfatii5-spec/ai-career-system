@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Recommendation Result | CareerAI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #08172D;
+            --navy2: #102743;
+            --teal: #08C6C0;
+            --mint: #70F4E8;
+            --light: #F3F7FC;
+            --white: #FFFFFF;
+            --text: #26364A;
+            --muted: #6D7D91;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--navy);
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--teal);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 23px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #DCE8F5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: var(--teal);
+        }
+
+        .hero {
+            background: linear-gradient(120deg, var(--navy), var(--navy2));
+            text-align: center;
+            color: white;
+            padding: 42px 20px 85px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            color: var(--mint);
+            background: rgba(8,198,192,0.12);
+            border: 1px solid rgba(112,244,232,0.4);
+            padding: 8px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: var(--teal);
+        }
+
+        .hero p {
+            color: #C7D6E8;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 92%;
+            margin: -45px auto 45px;
+            position: relative;
+        }
+
+        .student-card,
+        .career-card,
+        .recommendation,
+        .section,
+        .feedback-card {
+            background: var(--white);
+            border: 1px solid #E3EAF2;
+            border-radius: 15px;
+            box-shadow: 0 6px 22px rgba(8,23,45,0.06);
+        }
+
+        .student-card {
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .section-heading {
+            color: var(--navy);
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .detail-item {
+            background: #F4F8FC;
+            padding: 15px;
+            border-radius: 9px;
+            border-left: 3px solid var(--teal);
+        }
+
+        .detail-item small {
+            display: block;
+            color: var(--muted);
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+
+        .detail-item strong {
+            color: var(--navy);
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .career-card {
+            background: linear-gradient(135deg, var(--navy), #153B59);
+            padding: 35px 25px;
+            text-align: center;
+            color: white;
+            margin-bottom: 28px;
+            border: none;
+        }
+
+        .career-card .tag {
+            display: inline-block;
+            color: var(--mint);
+            border: 1px solid rgba(112,244,232,0.4);
+            background: rgba(8,198,192,0.12);
+            padding: 7px 15px;
+            border-radius: 25px;
+            font-size: 12px;
+            margin-bottom: 17px;
+        }
+
+        .career-card h2 {
+            font-size: 16px;
+            color: #DCE8F5;
+            margin-bottom: 12px;
+        }
+
+        .career-card h1 {
+            color: var(--teal);
+            font-size: 32px;
+            margin-bottom: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .score-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .score-box {
+            min-width: 175px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.09);
+            border: 1px solid rgba(255,255,255,0.13);
+        }
+
+        .score-box small {
+            display: block;
+            color: #C7D6E8;
+            margin-bottom: 8px;
+        }
+
+        .score-box strong {
+            color: var(--mint);
+            font-size: 23px;
+        }
+
+        .section {
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .section-heading span {
+            color: #079B96;
+        }
+
+        .recommendation {
+            padding: 22px;
+            margin-top: 18px;
+            border-left: 4px solid var(--teal);
+            box-shadow: 0 3px 12px rgba(8,23,45,0.04);
+        }
+
+        .rank {
+            display: inline-block;
+            background: #E5FAF8;
+            color: #087F7B;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 13px;
+        }
+
+        .recommendation h3 {
+            color: var(--navy);
+            font-size: 21px;
+            margin-bottom: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .recommendation p {
+            line-height: 1.7;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+
+        .recommendation p strong {
+            color: var(--navy);
+        }
+
+        .recommendation ul {
+            padding-left: 22px;
+            margin: 10px 0 17px;
+        }
+
+        .recommendation li {
+            padding: 4px 0;
+            color: #536579;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .recommendation li::marker {
+            color: #079B96;
+        }
+
+        .score-label {
+            display: inline-block;
+            background: #F0F6FC;
+            padding: 8px 12px;
+            border-radius: 7px;
+            margin: 3px 5px 8px 0;
+            font-size: 13px;
+        }
+
+        .score-label strong {
+            color: #087F7B;
+        }
+
+        /* Feedback Section */
+
+        .feedback-card {
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .feedback-intro {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin: -8px 0 22px;
+        }
+
+        .rating-label {
+            display: block;
+            font-weight: bold;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .star-rating input {
+            display: none;
+        }
+
+        .star-rating label {
+            font-size: 38px;
+            color: #D8E0E9;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .star-rating label:hover,
+        .star-rating label:hover ~ label,
+        .star-rating input:checked ~ label {
+            color: #F5B942;
+        }
+
+        .feedback-textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 14px;
+            border: 1px solid #DCE5ED;
+            border-radius: 9px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            outline: none;
+            margin-bottom: 17px;
+        }
+
+        .feedback-textarea:focus {
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(8,198,192,0.10);
+        }
+
+        .feedback-submit {
+            border: none;
+            background: var(--teal);
+            color: var(--navy);
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .feedback-submit:hover {
+            background: #06AAA5;
+            transform: translateY(-2px);
+        }
+
+        .feedback-success {
+            background: #E8F9F5;
+            border: 1px solid #B9EBDD;
+            border-radius: 10px;
+            padding: 20px;
+            color: #176B57;
+            line-height: 1.7;
+        }
+
+        .feedback-success strong {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 17px;
+        }
+
+        .submitted-stars {
+            color: #D99A17;
+            font-size: 25px;
+            letter-spacing: 3px;
+            margin-top: 8px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 28px;
+        }
+
+        .buttons a {
+            display: inline-block;
+            background: var(--teal);
+            color: var(--navy);
+            padding: 13px 19px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .buttons a:hover {
+            background: #06AAA5;
+            transform: translateY(-2px);
+        }
+
+        .buttons a.secondary {
+            background: var(--navy);
+            color: white;
+        }
+
+        .buttons a.secondary:hover {
+            background: #153B59;
+        }
+
+        .footer {
+            background: var(--navy);
+            color: #B9C9DB;
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
+        }
+
+        .footer span {
+            color: var(--teal);
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .student-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .student-card,
+            .section,
+            .feedback-card {
+                padding: 19px;
+            }
+
+            .career-card {
+                padding: 28px 17px;
+            }
+
+            .career-card h1 {
+                font-size: 25px;
+            }
+
+            .recommendation {
+                padding: 17px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .buttons a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Career<span>AI</span></a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/careers">Explore Careers</a>
+        <a href="/assessment">Assessment</a>
+        <a href="/admin/login">Admin</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <span class="hero-tag">YOUR CAREER JOURNEY</span>
+
+    <h1>Career <span>Recommendation</span> Result</h1>
+
+    <p>
+        Your assessment is complete. Explore your recommended career paths below.
+    </p>
+</section>
+
+<div class="container">
+
+    <div class="student-card">
+        <h2 class="section-heading">Student Details</h2>
+
+        <div class="student-grid">
+            <div class="detail-item">
+                <small>Student Name</small>
+                <strong>{{ student_name }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <small>Education</small>
+                <strong>{{ education }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <small>Interest</small>
+                <strong>{{ interest }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <small>Favorite Subject</small>
+                <strong>{{ subject }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="career-card">
+        <span class="tag">★ YOUR TOP MATCH</span>
+        <h2>Top Recommended Career</h2>
+        <h1>{{ career }}</h1>
+
+        <div class="score-grid">
+            <div class="score-box">
+                <small>Matching Score</small>
+                <strong>{{ score }} / 3</strong>
+            </div>
+
+            <div class="score-box">
+                <small>Matching Percentage</small>
+                <strong>{{ matching_percentage }}%</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-heading">
+            Top 3 <span>Career Recommendations</span>
+        </h2>
+
+        {% for item in top_careers %}
+        <div class="recommendation">
+            <span class="rank">
+                RECOMMENDATION #{{ loop.index }}
+            </span>
+
+            <h3>{{ item.career }}</h3>
+
+            <div>
+                <span class="score-label">
+                    Matching Score:
+                    <strong>{{ item.score }} / 3</strong>
+                </span>
+
+                <span class="score-label">
+                    Matching Percentage:
+                    <strong>{{ item.matching_percentage }}%</strong>
+                </span>
+            </div>
+
+            <p>
+                <strong>Description:</strong><br>
+                {{ item.career_details.description }}
+            </p>
+
+            <p><strong>Required Skills:</strong></p>
+
+            <ul>
+                {% for skill in item.career_details.skills %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+
+            <p><strong>Job Opportunities:</strong></p>
+
+            <ul>
+                {% for opportunity in item.career_details.opportunities %}
+                    <li>{{ opportunity }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Student Feedback and Rating -->
+
+    <div class="feedback-card">
+        <h2 class="section-heading">
+            Share Your <span>Feedback</span>
+        </h2>
+
+        <p class="feedback-intro">
+            Your opinion helps us improve CareerAI.
+            Please rate your career recommendation experience.
+        </p>
+
+        {% if feedback_submitted %}
+
+            <div class="feedback-success">
+                <strong>✓ Thank you for your feedback!</strong>
+
+                Your rating has been saved successfully.
+                You can update your rating by submitting the form again.
+
+                <div class="submitted-stars">
+                    {% for number in range(1, 6) %}
+                        {% if number <= submitted_rating %}
+                            ★
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+        {% endif %}
+
+        <form action="{{ url_for('submit_feedback') }}" method="POST">
+
+            <input type="hidden" name="student_id" value="{{ student_id }}">
+
+            <label class="rating-label">
+                How would you rate your experience?
+            </label>
+
+            <div class="star-rating">
+                <input type="radio" id="star5" name="rating" value="5" required>
+                <label for="star5" title="5 stars">★</label>
+
+                <input type="radio" id="star4" name="rating" value="4">
+                <label for="star4" title="4 stars">★</label>
+
+                <input type="radio" id="star3" name="rating" value="3">
+                <label for="star3" title="3 stars">★</label>
+
+                <input type="radio" id="star2" name="rating" value="2">
+                <label for="star2" title="2 stars">★</label>
+
+                <input type="radio" id="star1" name="rating" value="1">
+                <label for="star1" title="1 star">★</label>
+            </div>
+
+            <label class="rating-label" for="feedback">
+                Write Your Feedback (Optional)
+            </label>
+
+            <textarea
+                class="feedback-textarea"
+                id="feedback"
+                name="feedback"
+                maxlength="1000"
+                placeholder="Tell us what you liked or what we can improve..."
+            ></textarea>
+
+            <button type="submit" class="feedback-submit">
+                Submit Feedback →
+            </button>
+
+        </form>
+    </div>
+
+    <div class="buttons">
+        <a href="/assessment">↻ Try Again</a>
+        <a href="/careers" class="secondary">Explore All Careers</a>
+        <a href="/" class="secondary">Home</a>
+    </div>
+
+</div>
+
+<footer class="footer">
+    <p>© 2026 <span>CareerAI</span> | Discover Your Future Career</p>
+</footer>
+
+</body>
+</html>
+
+
+
+
